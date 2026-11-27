@@ -1,2 +1,7 @@
 -- F3. Khách chi tiêu cao (xem đề). Viết MỘT câu SELECT bên dưới, kết thúc bằng dấu ;
-select c.FULL_NAME, c.EMAIL,count(b.id) as so_lan_dat,sum(b.TOTAL_AMOUNT) as tong_chi_tieu from CUSTOMERS c left join BOOKINGS b on c.ID = b.CUSTOMER_ID  group by c.FULL_NAME, c.EMAIL having sum(b.TOTAL_AMOUNT) >= 500000;
+SELECT c.full_name, c.email, COUNT(b.id) AS so_lan_dat, SUM(b.total_amount) AS tong_chi_tieu
+FROM customers c
+JOIN bookings b ON c.id = b.customer_id AND b.status = 'CONFIRMED'
+GROUP BY c.id, c.full_name, c.email
+HAVING SUM(b.total_amount) >= 500000
+ORDER BY tong_chi_tieu DESC, c.email ASC;

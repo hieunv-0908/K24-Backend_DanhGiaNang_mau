@@ -3,9 +3,6 @@ package vn.rikkei.cinemabox.showtime;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import vn.rikkei.cinemabox.common.ResourceNotFoundException;
-import vn.rikkei.cinemabox.movie.Movie;
-import vn.rikkei.cinemabox.movie.MovieRepository;
-import vn.rikkei.cinemabox.movie.MovieResponse;
 
 @Service
 @Transactional(readOnly = true)
@@ -18,7 +15,7 @@ public class ShowtimeService {
 
     public ShowtimeResponse getById(Long id) {
         Showtime showtime = showtimeRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy Xuất chiếu id=" + id));
+                .orElseThrow(() -> new ResourceNotFoundException("Không tìm thấy suất chiếu id=" + id));
         return ShowtimeResponse.from(showtime);
     }
 }
